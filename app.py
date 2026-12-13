@@ -218,7 +218,29 @@ with st.sidebar:
         use_container_width=True
     )
 
-if page in ("Dashboard", "Residences"):
+if page == "Dashboard":
+    st.markdown('<div class="section-kicker">Overview / Property intelligence</div>', unsafe_allow_html=True)
+    st.title("House Price Dashboard")
+    st.write("A quick overview of the housing dataset and prediction model. Visit Residences to estimate an individual property's price.")
+    d1, d2, d3, d4 = st.columns(4)
+    d1.metric("Properties analysed", f"{len(data):,}")
+    d2.metric("Average sale price", f"{data[TARGET].mean():,.0f}")
+    d3.metric("Median sale price", f"{data[TARGET].median():,.0f}")
+    d4.metric("Average property area", f"{data['Area'].mean():,.0f}")
+    st.divider()
+    st.subheader("Explore the housing dataset")
+    chart_left, chart_right = st.columns(2)
+    with chart_left:
+        st.markdown("**Average sale price by bedrooms**")
+        st.bar_chart(data.groupby("Bedrooms")[TARGET].mean())
+    with chart_right:
+        st.markdown("**Property area vs sale price**")
+        st.scatter_chart(data, x="Area", y=TARGET, use_container_width=True)
+    st.subheader("Dataset at a glance")
+    st.dataframe(data.head(10), use_container_width=True)
+    st.info("Choose **Residences** in the sidebar to enter property details and generate a price estimate.")
+
+elif page == "Residences":
     left, right = st.columns([1.25, 0.85], gap="large")
 
     with left:
@@ -337,51 +359,75 @@ elif page == "Reports":
         st.dataframe(data.head(30), use_container_width=True)
 
 elif page == "Projects":
-    st.markdown('<div class="section-kicker">Project overview</div>', unsafe_allow_html=True)
-    st.title("About House Price Prediction")
+    st.markdown('<div class="section-kicker">Project methodology</div>', unsafe_allow_html=True)
+    st.title("How Linear Regression powers HOMESCAPE")
     st.write(
-        "HOMESCAPE is a machine-learning project that estimates a property's sale price "
-        "from its characteristics. It uses a Linear Regression model trained on the "
-        "housing dataset included in this repository."
+        "Linear Regression is the prediction engine at the centre of this project. "
+        "It learns how property characteristics relate to SalePrice, then uses those "
+        "learned relationships to estimate the price of a new property."
     )
 
-    st.subheader("About Linear Regression")
-    st.write(
-        "Linear Regression is a supervised machine-learning algorithm used to predict "
-        "a continuous numerical value. It learns the relationship between input features "
-        "and a target value by fitting a linear equation to the training data."
-    )
-    st.latex(r"\hat{y} = \beta_0 + \beta_1x_1 + \beta_2x_2 + \cdots + \beta_nx_n")
-    st.write(
-        "In this project, the target (y) is SalePrice. The input variables (x) describe "
-        "the property, including area, bedrooms, bathrooms, floors, garage, age, location "
-        "score, distance to the city, school rating, crime rate, and furnishing status."
-    )
-
-    st.subheader("How the model works")
+    st.subheader("Its role in this project")
     st.markdown(
         """
-        1. **Prepare the data:** load the housing dataset and remove duplicate records and rows with a missing target.
-        2. **Prepare features:** keep numerical features and convert categorical values into numeric columns with One-Hot Encoding.
-        3. **Train the model:** fit Linear Regression using the training portion of the dataset.
-        4. **Evaluate performance:** measure prediction error using MAE and RMSE, and goodness of fit using R².
-        5. **Generate estimates:** apply the same saved encoder and trained model to the property details entered in the app.
+        - **Learns from examples:** trains on property records containing property details and their actual SalePrice.
+        - **Connects features to price:** learns coefficients for the prepared features, describing their contribution to the prediction.
+        - **Estimates new properties:** takes the details submitted on the Residences page, prepares them in the model's expected format, and predicts SalePrice.
+        - **Supports evaluation:** predictions on held-out test data are compared with actual prices using MAE, RMSE and R² on the Reports page.
         """
     )
 
-    st.subheader("Understanding the evaluation metrics")
+    st.subheader("The prediction equation")
+    st.latex(r"\widehat{SalePrice} = \beta_0 + \beta_1x_1 + \beta_2x_2 + \cdots + \beta_nx_n")
+    st.write(
+        "The x values represent prepared property features, the β coefficients are "
+        "learned during training, and the intercept is the baseline. The app does not "
+        "manually assign a fixed price to each feature; the model learns relationships "
+        "from the training records."
+    )
+
+    st.subheader("Property features used")
+    feature_descriptions = {
+        "Area": "Property size",
+        "Bedrooms": "Number of bedrooms",
+        "Bathrooms": "Number of bathrooms",
+        "Floors": "Number of floors",
+        "Garage": "Garage value recorded in the dataset",
+        "Age": "Property age",
+        "Location_Score": "Location score",
+        "Distance_to_City": "Distance to the city",
+        "School_Rating": "School rating",
+        "Crime_Rate": "Crime-rate value or category",
+        "Furnished": "Furnishing category",
+    }
+    for feature in numeric_features + categorical_features:
+        st.markdown(f"- **{feature.replace('_', ' ')}:** {feature_descriptions.get(feature, 'Property input used by the model')}")
+
+    st.subheader("How an estimate is generated")
     st.markdown(
         """
-        - **MAE (Mean Absolute Error):** the average absolute difference between actual and predicted prices. Lower is better.
-        - **RMSE (Root Mean Squared Error):** gives greater weight to larger prediction errors. Lower is better.
-        - **R² score:** indicates how much of the variation in sale prices is explained by the model. Values closer to 1 generally indicate a better fit.
+        1. A user enters property details on **Residences**.
+        2. The saved One-Hot Encoder converts categorical values into numeric columns.
+        3. Numeric and encoded features are arranged in the exact order expected by the saved model.
+        4. The trained Linear Regression model predicts the estimated SalePrice.
+        5. HOMESCAPE displays the prediction with the same price units used in the dataset.
         """
     )
 
-    st.subheader("Features used")
-    st.write(", ".join(numeric_features + categorical_features))
-    st.caption(
-        "The model is an educational prediction tool. Its estimates depend on the dataset "
-        "and should not be treated as formal property valuations or guaranteed sale prices."
+    st.subheader("Why Linear Regression fits this task")
+    st.write(
+        "SalePrice is a continuous numerical target, so this is a regression problem. "
+        "Linear Regression provides a clear baseline and learns interpretable feature "
+        "coefficients. However, real property prices can depend on complex patterns "
+        "that a linear model may not fully capture, and estimates depend on the dataset."
     )
 
+    st.subheader("How performance is measured")
+    st.markdown(
+        """
+        - **MAE:** average absolute prediction error; lower is better.
+        - **RMSE:** gives larger errors more influence; lower is better.
+        - **R²:** measures how much target variation is explained on the test set; values closer to 1 generally indicate a stronger fit.
+        """
+    )
+    st.info("Visit **Reports** to view this model's evaluation results. Predictions are estimates, not guaranteed property valuations.")
