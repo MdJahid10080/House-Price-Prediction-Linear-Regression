@@ -161,15 +161,59 @@ st.markdown(
 )
 
 with st.sidebar:
+    appearance_left, appearance_right = st.columns(2)
+    with appearance_left:
+        if st.button("☼", key="light_mode", help="Light appearance", use_container_width=True):
+            st.session_state["homespace_theme"] = "Light"
+    with appearance_right:
+        if st.button("☾", key="dark_mode", help="Dark appearance", use_container_width=True):
+            st.session_state["homespace_theme"] = "Dark"
+
     st.markdown("## HOMESCAPE")
     st.caption("RESIDENTIAL PROPERTY")
-    page = st.radio("Navigate", ["Price estimator", "Model insights", "Project notes"])
+    st.divider()
+    navigation = {
+        "⌂  Dashboard": "Dashboard",
+        "⌂  Residences": "Residences",
+        "▦  Projects": "Projects",
+        "▢  Bookings": "Bookings",
+        "♧  Leads": "Leads",
+        "◷  Reports": "Reports",
+        "⚙  Settings": "Settings",
+    }
+    selected_nav = st.radio(
+        "Navigate",
+        list(navigation.keys()),
+        label_visibility="collapsed",
+        key="homespace_navigation"
+    )
+    page = navigation[selected_nav]
     st.divider()
     st.caption("Model: Linear Regression")
     st.caption("Dataset: 2,500-row housing dataset")
     st.link_button("View GitHub Repository ↗", "https://github.com/MdJahid10080/House-Price-Prediction-Linear-Regression", use_container_width=True)
 
-if page == "Price estimator":
+if st.session_state.get("homespace_theme") == "Dark":
+    st.markdown(
+        """
+        <style>
+        .stApp { background:#151d19; color:#edf0e9; }
+        [data-testid='stHeader'] { background:rgba(21,29,25,.94); }
+        [data-testid='stSidebar'] { background:#101713; border-right:1px solid #2a3930; }
+        [data-testid='stSidebar'] * { color:#edf0e9 !important; }
+        h1,h2,h3,.brandname,.hero h1 { color:#e8eee5 !important; }
+        .brandbar { border-color:#304036; }
+        .hero { background:linear-gradient(110deg,#24382e,#1b2922); border-color:#34483b; }
+        .hero p,.small-note,.result-label { color:#c0c9bf; }
+        .result-card,div[data-testid='stMetric'],[data-testid='stForm'],[data-testid='stExpander'] { background:#202c25; border-color:#34483b; color:#edf0e9; }
+        .result-value,div[data-testid='stMetricValue'] { color:#d5e4d5; }
+        [data-testid='stWidgetLabel'] p,[data-testid='stMarkdownContainer'] p { color:inherit; }
+        </style>
+        """,
+        unsafe_allow_html=True
+    )
+
+if page in ("Dashboard", "Residences"):
     left, right = st.columns([1.25, 0.85], gap="large")
 
     with left:
@@ -254,7 +298,7 @@ if page == "Price estimator":
     m2.metric("Average sale price", f"{data[TARGET].mean():,.0f}")
     m3.metric("Median sale price", f"{data[TARGET].median():,.0f}")
 
-elif page == "Model insights":
+elif page == "Reports":
     st.markdown('<div class="section-kicker">Model performance</div>', unsafe_allow_html=True)
     st.title("How the model performs")
     try:
@@ -287,7 +331,7 @@ elif page == "Model insights":
     with st.expander("Preview dataset"):
         st.dataframe(data.head(30), use_container_width=True)
 
-else:
+elif page == "Projects":
     st.markdown('<div class="section-kicker">About this project</div>', unsafe_allow_html=True)
     st.title("A transparent, data-led estimate")
     st.write(
@@ -310,3 +354,20 @@ else:
     st.subheader("Input features")
     st.write(", ".join(numeric_features + categorical_features))
     st.caption("The prediction is limited by the quality, coverage, and patterns in the training data.")
+
+elif page == "Bookings":
+    st.markdown('<div class="section-kicker">Workspace</div>', unsafe_allow_html=True)
+    st.title("Bookings")
+    st.info("Booking management is not part of this house-price prediction project yet.")
+
+elif page == "Leads":
+    st.markdown('<div class="section-kicker">Workspace</div>', unsafe_allow_html=True)
+    st.title("Leads")
+    st.info("Lead management is not part of this house-price prediction project yet.")
+
+elif page == "Settings":
+    st.markdown('<div class="section-kicker">Preferences</div>', unsafe_allow_html=True)
+    st.title("Settings")
+    st.write("Choose the appearance of your HOMESCAPE workspace using the sun and moon controls at the top of the sidebar.")
+    st.write("Model: Linear Regression")
+    st.write("Input range: Area is capped at 5,000.")
