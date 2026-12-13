@@ -313,12 +313,6 @@ elif page == "Residences":
         st.write("")
         st.info("The estimate is a machine-learning prediction, not a property valuation or a guaranteed sale price.")
 
-    st.divider()
-    st.markdown('<div class="section-kicker">Market snapshot</div>', unsafe_allow_html=True)
-    m1, m2, m3 = st.columns(3)
-    m1.metric("Properties in dataset", f"{len(data):,}")
-    m2.metric("Average sale price", f"{data[TARGET].mean():,.0f}")
-    m3.metric("Median sale price", f"{data[TARGET].median():,.0f}")
 
 elif page == "Reports":
     st.markdown('<div class="section-kicker">Model performance</div>', unsafe_allow_html=True)
