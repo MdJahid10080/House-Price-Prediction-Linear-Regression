@@ -19,40 +19,41 @@ st.markdown(
     """
     <style>
     @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
-    :root { --ink:#182b27; --muted:#718079; --forest:#173d34; --forest-2:#245648; --sage:#dce8dd; --brass:#c18b55; --cream:#f6f4ed; --line:#e4e7df; }
-    html, body, [class*='css'] { font-family:'DM Sans',sans-serif; color:var(--ink); }
-    .stApp { background:radial-gradient(ellipse at 92% 0%,rgba(196,213,194,.42),transparent 28%),linear-gradient(180deg,#f8f7f1 0%,#f1f2eb 100%); }
-    [data-testid='stHeader'] { background:rgba(248,247,241,.82); }
-    [data-testid='stToolbar'] { right:1rem; }
-    [data-testid='stSidebar'] { background:linear-gradient(165deg,#102b26 0%,#173d34 58%,#214d40 100%); border-right:1px solid rgba(255,255,255,.08); }
-    [data-testid='stSidebar'] * { color:#f4f3e9 !important; }
-    [data-testid='stSidebar'] [data-testid='stRadio'] label { padding:.42rem .55rem; border-radius:9px; }
-    [data-testid='stSidebar'] [data-testid='stRadio'] label:hover { background:rgba(255,255,255,.08); }
-    .hero { background:linear-gradient(112deg,#102b26 0%,#1a4338 56%,#315e4b 100%); color:#f8f6ee; padding:2.65rem 2.8rem; border:1px solid rgba(255,255,255,.08); border-radius:26px; box-shadow:0 22px 55px rgba(20,49,40,.16); margin:.45rem 0 2rem; position:relative; overflow:hidden; }
-    .hero:before { content:''; position:absolute; inset:0; opacity:.15; background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(110deg,black,transparent 78%); }
-    .hero:after { content:'⌂'; position:absolute; right:5%; top:-2.3rem; font-size:13rem; line-height:1; color:rgba(226,194,151,.13); font-family:'Playfair Display',serif; transform:rotate(-8deg); }
-    .hero > * { position:relative; z-index:1; }
-    .eyebrow,.section-kicker { text-transform:uppercase; letter-spacing:.19em; font-size:.68rem; font-weight:700; }
-    .eyebrow { color:#dfbd91; }
-    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4.1rem); font-weight:600; letter-spacing:-.035em; line-height:1.02; margin:.65rem 0 .85rem; color:#fffdf6; }
-    .hero p { color:#dce8df; max-width:650px; margin:0; font-size:1.02rem; line-height:1.7; }
-    .section-kicker { color:#9a7048; margin-bottom:.35rem; }
-    h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
+    :root { --ink:#202a25; --muted:#788079; --green:#173d32; --green2:#245444; --sage:#e7ede5; --cream:#f7f6f1; --line:#e9e8e1; --gold:#b58a5a; }
+    html,body,[class*='css'] { font-family:'DM Sans',sans-serif; color:var(--ink); }
+    .stApp { background:#f8f7f3; }
+    [data-testid='stHeader'] { background:rgba(248,247,243,.92); }
+    [data-testid='stSidebar'] { background:#fbfaf6; border-right:1px solid #eae9e2; }
+    [data-testid='stSidebar'] * { color:#27332d !important; }
+    [data-testid='stSidebar'] [data-testid='stRadio'] label { padding:.55rem .7rem; border-radius:10px; font-size:.92rem; }
+    [data-testid='stSidebar'] [data-testid='stRadio'] label:hover { background:#edf1e9; }
+    [data-testid='stSidebar'] [data-testid='stRadio'] [aria-checked='true'] { background:#e6eee5; font-weight:700; }
+    [data-testid='stSidebar'] [data-testid='stMarkdownContainer'] h2 { font-family:'Playfair Display',serif !important; letter-spacing:.12em; color:#173d32; }
+    .brandbar { display:flex; align-items:center; justify-content:center; gap:13px; padding:.25rem 0 1.2rem; border-bottom:1px solid #ecebe4; margin-bottom:1.3rem; }
+    .brandmark { width:38px; height:38px; border-radius:50%; display:grid; place-items:center; background:#173d32; color:#f8f7f1; font-size:1.35rem; }
+    .brandname { font-family:'Playfair Display',serif; font-size:1.55rem; letter-spacing:.1em; color:#1b332b; line-height:1.05; }
+    .brandtag { color:#8a806e; font-size:.58rem; letter-spacing:.28em; text-align:center; margin-top:3px; }
+    .hero { background:linear-gradient(110deg,#f0f2e9,#fbfaf6 72%); color:#1d3028; padding:1.7rem 2rem; border:1px solid #e8e9df; border-radius:19px; box-shadow:0 7px 24px rgba(35,48,39,.035); margin:.25rem 0 1.5rem; position:relative; overflow:hidden; }
+    .hero:after { content:'⌂'; position:absolute; right:4%; top:-2.2rem; font-size:10rem; line-height:1; color:rgba(23,61,50,.055); font-family:'Playfair Display',serif; }
+    .eyebrow,.section-kicker { text-transform:uppercase; letter-spacing:.16em; font-size:.66rem; font-weight:700; color:#9a7953; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2rem,3.5vw,3rem); font-weight:600; letter-spacing:-.025em; line-height:1.08; margin:.35rem 0 .5rem; color:#173d32; }
+    .hero p { color:#6e7971; max-width:680px; margin:0; font-size:.94rem; line-height:1.65; }
+    h1,h2,h3 { color:#202a25; letter-spacing:-.02em; }
     h2,h3 { font-family:'Playfair Display',serif !important; font-weight:600 !important; }
-    .result-card { background:linear-gradient(145deg,#fffefa 0%,#f5f5ed 100%); border:1px solid #e4e5da; border-radius:22px; padding:1.65rem 1.75rem; box-shadow:0 14px 38px rgba(30,49,39,.07); min-height:190px; }
-    .result-label { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; font-weight:700; }
-    .result-value { color:var(--forest); font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.35rem); font-weight:700; margin:.55rem 0; letter-spacing:-.04em; }
-    div[data-testid='stMetric'] { background:rgba(255,255,250,.82); border:1px solid var(--line); padding:1.05rem 1.15rem; border-radius:17px; box-shadow:0 5px 18px rgba(30,49,39,.035); }
-    div[data-testid='stMetricLabel'] { color:#718079; }
-    div[data-testid='stMetricValue'] { color:#173d34; font-family:'Playfair Display',serif; }
-    .stButton > button,.stFormSubmitButton > button { background:#173d34; color:#fffdf6; border:1px solid #173d34; border-radius:11px; padding:.72rem 1.25rem; font-weight:700; min-height:2.85rem; transition:all .18s ease; box-shadow:0 5px 13px rgba(23,61,52,.12); }
-    .stButton > button:hover,.stFormSubmitButton > button:hover { background:#c18b55; border-color:#c18b55; color:#172c26; transform:translateY(-1px); }
-    [data-testid='stForm'] { background:rgba(255,255,250,.76); border:1px solid #e4e7df; padding:1.35rem; border-radius:20px; box-shadow:0 10px 30px rgba(30,49,39,.045); }
-    [data-testid='stTextInput'] input,[data-testid='stNumberInput'] input,[data-testid='stSelectbox'] div[data-baseweb='select'] { border-radius:10px; }
-    [data-testid='stExpander'] { background:rgba(255,255,250,.65); border:1px solid var(--line); border-radius:13px; }
-    [data-testid='stAlert'] { border-radius:13px; }
-    hr { border-color:#e1e5dc; }
-    .small-note { color:var(--muted); font-size:.83rem; line-height:1.55; }
+    .section-kicker { color:#8d795e; margin-bottom:.3rem; }
+    .result-card { background:#fffefa; border:1px solid #e9e8e1; border-radius:18px; padding:1.45rem 1.55rem; box-shadow:0 8px 24px rgba(30,43,35,.045); min-height:180px; }
+    .result-label { color:#7b847d; font-size:.7rem; text-transform:uppercase; letter-spacing:.14em; font-weight:700; }
+    .result-value { color:#173d32; font-family:'Playfair Display',serif; font-size:clamp(2rem,3.7vw,3rem); font-weight:700; margin:.45rem 0; letter-spacing:-.03em; }
+    div[data-testid='stMetric'] { background:#fffefa; border:1px solid #e9e8e1; padding:.95rem 1.05rem; border-radius:15px; box-shadow:0 5px 18px rgba(30,43,35,.03); }
+    div[data-testid='stMetricLabel'] { color:#7b847d; }
+    div[data-testid='stMetricValue'] { color:#173d32; font-family:'Playfair Display',serif; }
+    .stButton > button,.stFormSubmitButton > button { background:#173d32; color:#fff; border:1px solid #173d32; border-radius:10px; padding:.65rem 1.15rem; font-weight:700; min-height:2.7rem; transition:all .18s ease; }
+    .stButton > button:hover,.stFormSubmitButton > button:hover { background:#b58a5a; border-color:#b58a5a; color:#fff; }
+    [data-testid='stForm'] { background:#fffefa; border:1px solid #e9e8e1; padding:1.2rem; border-radius:17px; box-shadow:0 7px 22px rgba(30,43,35,.035); }
+    [data-testid='stExpander'] { background:#fffefa; border:1px solid #e9e8e1; border-radius:12px; }
+    [data-testid='stAlert'] { border-radius:12px; }
+    hr { border-color:#e9e8e1; }
+    .small-note { color:#7b847d; font-size:.82rem; line-height:1.55; }
     footer { visibility:hidden; }
     </style>
     """,
@@ -143,10 +144,17 @@ except Exception as error:
 
 st.markdown(
     """
+    <div class="brandbar"><div class="brandmark">⌂</div><div><div class="brandname">HOMESCAPE</div><div class="brandtag">PROPERTY INTELLIGENCE</div></div></div>
+    """,
+    unsafe_allow_html=True
+)
+
+st.markdown(
+    """
     <div class="hero">
-      <div class="eyebrow">Real estate intelligence · Linear Regression</div>
-      <h1>Find the value<br>behind every home.</h1>
-      <p>Explore the property market and estimate a home's sale price using the trained House Price Prediction model.</p>
+      <div class="eyebrow">A smarter view of residential property</div>
+      <h1>Discover your property's<br>estimated market value.</h1>
+      <p>Explore property insights and generate a data-driven estimate using our house price prediction model.</p>
     </div>
     """,
     unsafe_allow_html=True
@@ -154,7 +162,7 @@ st.markdown(
 
 with st.sidebar:
     st.markdown("## HOMESCAPE")
-    st.caption("PROPERTY INTELLIGENCE")
+    st.caption("RESIDENTIAL PROPERTY")
     page = st.radio("Navigate", ["Price estimator", "Model insights", "Project notes"])
     st.divider()
     st.caption("Model: Linear Regression")
