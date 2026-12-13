@@ -1,38 +1,32 @@
-# House Price Prediction — Linear Regression
+# HOMESCAPE | House Price Prediction
 
-An end-to-end machine-learning project that estimates house sale prices from property characteristics. It includes a documented Jupyter notebook and an interactive Streamlit web application.
+An end-to-end machine-learning project that estimates residential property sale prices from housing features. HOMESCAPE combines a documented Jupyter workflow with a polished, interactive Streamlit experience.
 
-## Live application
+<p align="center">
+  <a href="https://house-price-prediction-linear-regression-xhjnbmyjcgsfh6r2gwdzf.streamlit.app/"><strong>↗ Open the live HOMESCAPE app</strong></a>
+</p>
 
-🚀 **Try the app:** [House Price Prediction — Streamlit](https://house-price-prediction-linear-regression-xhjnbmyjcgsfh6r2gwdzf.streamlit.app/)
+## Project overview
 
-## Project highlights
+Explore a property's characteristics, generate a model-based price estimate, and review model performance through an interactive dashboard.
 
-- Exploratory data analysis and data cleaning
-- Numerical feature handling and One-Hot Encoding for categorical features
-- Linear Regression model training
-- Evaluation using MAE, MSE, RMSE, and R²
-- Saved model and preprocessing artifacts for repeatable predictions
-- Interactive property estimator and model-insights dashboard
+### Highlights
+
+- Interactive house-price estimator with dataset-aware input ranges.
+- Area input capped at 5,000, matching the project's configured limit.
+- Linear Regression model with reusable preprocessing artifacts.
+- One-Hot Encoding for categorical features.
+- Model evaluation using MAE, MSE, RMSE, and R².
+- Insights page with actual-versus-predicted and property feature charts.
+- Streamlit interface styled with an evergreen, ivory, and brass visual identity.
 
 ## Dataset
 
-The project uses `House_Price_Dataset_2500_Rows (1).xlsx` (2,500 rows; 12 columns).
+Source file: `House_Price_Dataset_2500_Rows (1).xlsx`
 
-Input features:
-- Area
-- Bedrooms
-- Bathrooms
-- Floors
-- Garage
-- Age
-- Location_Score
-- Distance_to_City
-- School_Rating
-- Crime_Rate
-- Furnished
-
-Target: `SalePrice`
+- **Records:** 2,500
+- **Target:** `SalePrice`
+- **Features:** `Area`, `Bedrooms`, `Bathrooms`, `Floors`, `Garage`, `Age`, `Location_Score`, `Distance_to_City`, `School_Rating`, `Crime_Rate`, and `Furnished`.
 
 ## Repository structure
 
@@ -54,38 +48,46 @@ House-Price-Prediction-Linear-Regression/
 
 ## Run locally
 
-1. Clone the repository.
+1. Clone this repository:
+
+   ```bash
+   git clone https://github.com/MdJahid10080/House-Price-Prediction-Linear-Regression.git
+   cd House-Price-Prediction-Linear-Regression
+   ```
+
 2. Install dependencies:
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Start the app:
+3. Launch the application:
 
    ```bash
    streamlit run app.py
    ```
 
-## Deploy on Streamlit Community Cloud
+## Model workflow
 
-1. Open [Streamlit Community Cloud](https://share.streamlit.io/).
-2. Sign in with the GitHub account that can access this repository.
-3. Select **Create app**.
-4. Choose repository: `MdJahid10080/House-Price-Prediction-Linear-Regression`.
-5. Select branch: `main`.
-6. Set the main file path to `app.py`.
-7. Select **Deploy**.
+1. Load and inspect the housing dataset.
+2. Clean duplicate records and rows with missing target values.
+3. Encode categorical inputs using the saved OneHotEncoder.
+4. Train and evaluate the Linear Regression model using an 80/20 split.
+5. Save the trained model and preprocessing artifacts for app inference.
 
-Streamlit Cloud installs the packages from `requirements.txt` and uses the dataset and model artifacts committed in the repository.
+## Deployment
 
-## Important notes
+The application is configured for Streamlit Community Cloud. Select this repository, use the `main` branch, and set `app.py` as the main file. Dependencies are listed in `requirements.txt`.
 
-- The model output is displayed in the same price units as the dataset; no currency is assumed.
-- Predictions are estimates, not guaranteed sale prices or professional property valuations.
-- Only load pickle files from trusted sources. Pickle files can execute code when loaded.
-- If the model is retrained, regenerate and commit all five `.pkl` artifacts together so the app uses a matching model and encoder.
+## Notes
+
+- Predictions use the same price units as the dataset; the app does not assume a currency.
+- Outputs are machine-learning estimates, not guaranteed sale prices or professional valuations.
+- Only load pickle artifacts from trusted sources.
+- If retraining the model, regenerate and commit the model and all preprocessing artifacts together.
 
 ## Author
 
-Md Jahid
+**Md Jahid**
+
+[GitHub profile](https://github.com/MdJahid10080) · [Live project](https://house-price-prediction-linear-regression-xhjnbmyjcgsfh6r2gwdzf.streamlit.app/)
