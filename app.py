@@ -163,10 +163,10 @@ st.markdown(
 with st.sidebar:
     appearance_left, appearance_right = st.columns(2)
     with appearance_left:
-        if st.button("☼", key="light_mode", help="Light appearance", use_container_width=True):
+        if st.button("☀ Light", key="light_mode", help="Switch to light appearance", use_container_width=True):
             st.session_state["homespace_theme"] = "Light"
     with appearance_right:
-        if st.button("☾", key="dark_mode", help="Dark appearance", use_container_width=True):
+        if st.button("☾ Dark", key="dark_mode", help="Switch to dark appearance", use_container_width=True):
             st.session_state["homespace_theme"] = "Dark"
 
     st.markdown("## HOMESCAPE")
@@ -296,6 +296,27 @@ if st.session_state.get("homespace_theme") == "Dark":
         [data-testid="stTextInput"] label,
         [data-testid="stRadio"] label,
         [data-testid="stCheckbox"] label { color:#f2f4ed !important; }
+
+        /* Appearance switch buttons: visible labels and dark surfaces */
+        [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button {
+            min-height:2.8rem !important;
+            background:#1c2a21 !important;
+            color:#f2f4ed !important;
+            -webkit-text-fill-color:#f2f4ed !important;
+            border:1px solid #607565 !important;
+            border-radius:12px !important;
+            font-weight:700 !important;
+            opacity:1 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button *,
+        [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button p {
+            color:#f2f4ed !important;
+            -webkit-text-fill-color:#f2f4ed !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stHorizontalBlock"] .stButton > button:hover {
+            background:#34513d !important;
+            border-color:#c39a68 !important;
+        }
 
         /* Buttons, tabs, navigation, focus states and dividers */
         .stButton > button, .stFormSubmitButton > button,
