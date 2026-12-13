@@ -167,6 +167,7 @@ with st.sidebar:
     st.divider()
     st.caption("Model: Linear Regression")
     st.caption("Dataset: 2,500-row housing dataset")
+    st.link_button("View GitHub Repository ↗", "https://github.com/MdJahid10080/House-Price-Prediction-Linear-Regression", use_container_width=True)
 
 if page == "Price estimator":
     left, right = st.columns([1.25, 0.85], gap="large")
