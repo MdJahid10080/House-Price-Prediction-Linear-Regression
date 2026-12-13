@@ -222,21 +222,16 @@ if page == "Dashboard":
     st.markdown('<div class="section-kicker">Overview / Property intelligence</div>', unsafe_allow_html=True)
     st.title("House Price Dashboard")
     st.write("A quick overview of the housing dataset and prediction model. Visit Residences to estimate an individual property's price.")
+
     d1, d2, d3, d4 = st.columns(4)
     d1.metric("Properties analysed", f"{len(data):,}")
     d2.metric("Average sale price", f"{data[TARGET].mean():,.0f}")
     d3.metric("Median sale price", f"{data[TARGET].median():,.0f}")
     d4.metric("Average property area", f"{data['Area'].mean():,.0f}")
+
     st.divider()
-    st.subheader("Explore the housing dataset")
-    chart_left, chart_right = st.columns(2)
-    with chart_left:
-        st.markdown("**Average sale price by bedrooms**")
-        st.bar_chart(data.groupby("Bedrooms")[TARGET].mean())
-    with chart_right:
-        st.markdown("**Property area vs sale price**")
-        st.scatter_chart(data, x="Area", y=TARGET, use_container_width=True)
     st.subheader("Dataset at a glance")
+    st.caption("A sample of the property records used by the prediction model.")
     st.dataframe(data.head(10), use_container_width=True)
     st.info("Choose **Residences** in the sidebar to enter property details and generate a price estimate.")
 
