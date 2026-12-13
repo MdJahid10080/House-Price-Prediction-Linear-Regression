@@ -197,102 +197,130 @@ if st.session_state.get("homespace_theme") == "Dark":
     st.markdown(
         """
         <style>
-        /* Consistent high-contrast dark palette across every page and Streamlit widget */
+        /* HOMESCAPE dark mode: unified surfaces, readable text and native controls */
+        :root, html, body { color-scheme:dark !important; }
         .stApp, [data-testid="stAppViewContainer"], [data-testid="stMain"],
-        [data-testid="stMainBlockContainer"] {
-            background:#151d19 !important;
-            color:#edf0e9 !important;
+        [data-testid="stMainBlockContainer"], section.main {
+            background:#111a15 !important;
+            color:#f2f4ed !important;
         }
-        [data-testid="stHeader"] { background:rgba(21,29,25,.97) !important; }
+        [data-testid="stHeader"] { background:#111a15 !important; }
         [data-testid="stSidebar"] {
-            background:#101713 !important;
-            border-right:1px solid #304036 !important;
+            background:#0c1510 !important;
+            border-right:1px solid #304338 !important;
         }
-        [data-testid="stSidebar"], [data-testid="stSidebar"] * {
-            color:#edf0e9 !important;
-        }
+        [data-testid="stSidebar"] * { color:#f2f4ed !important; }
 
-        /* Text, headings, markdown, captions and labels */
+        /* All normal text and headings */
         [data-testid="stMain"] p, [data-testid="stMain"] li,
         [data-testid="stMain"] label, [data-testid="stMain"] small,
         [data-testid="stMain"] span, [data-testid="stMain"] strong,
         [data-testid="stMain"] em, [data-testid="stMain"] code,
-        [data-testid="stMarkdownContainer"], [data-testid="stCaptionContainer"],
-        [data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] *,
-        [data-testid="stMarkdownContainer"] * {
-            color:#edf0e9 !important;
+        [data-testid="stMarkdownContainer"],
+        [data-testid="stMarkdownContainer"] *,
+        [data-testid="stCaptionContainer"],
+        [data-testid="stWidgetLabel"],
+        [data-testid="stWidgetLabel"] * {
+            color:#f2f4ed !important;
         }
-        h1,h2,h3,h4,h5,h6 { color:#f3f1e8 !important; }
-        .brandname,.hero h1 { color:#e8eee5 !important; }
-        .brandbar { border-color:#304036 !important; }
+        h1,h2,h3,h4,h5,h6 { color:#fffdf5 !important; }
+        .brandname,.hero h1 { color:#f1f3e9 !important; }
+        .brandbar { border-color:#34483a !important; }
         .hero {
-            background:linear-gradient(110deg,#24382e,#1b2922) !important;
-            border-color:#34483b !important;
+            background:linear-gradient(115deg,#20382b,#18271e) !important;
+            border:1px solid #3a5141 !important;
         }
-        .hero p,.small-note,.result-label,.section-kicker {
-            color:#c5cec3 !important;
-        }
+        .hero p,.small-note,.result-label,.section-kicker,
+        div[data-testid="stMetricLabel"],
+        div[data-testid="stMetricLabel"] * { color:#c4d0c4 !important; }
 
-        /* Cards, forms, metrics, alerts, expanders and data views */
-        .result-card, div[data-testid="stMetric"], [data-testid="stForm"],
+        /* Form panels, result cards, metrics, alerts and expanders */
+        .result-card, [data-testid="stForm"],
         [data-testid="stExpander"], [data-testid="stDataFrame"],
         [data-testid="stTable"], [data-testid="stAlert"],
-        [data-testid="stNotification"], [data-testid="stVerticalBlockBorderWrapper"] {
-            background:#202c25 !important;
-            border-color:#3b5042 !important;
-            color:#edf0e9 !important;
+        [data-testid="stNotification"], [data-testid="stVerticalBlockBorderWrapper"],
+        div[data-testid="stMetric"] {
+            background:#1c2a21 !important;
+            border:1px solid #3a5141 !important;
+            color:#f2f4ed !important;
         }
-        [data-testid="stAlert"] *, [data-testid="stNotification"] *,
-        [data-testid="stExpander"] *, [data-testid="stDataFrame"] *,
-        [data-testid="stTable"] * {
-            color:#edf0e9 !important;
+        [data-testid="stAlert"] > div,
+        [data-testid="stAlert"] [data-testid="stMarkdownContainer"] {
+            background:#24362a !important;
+            color:#f2f4ed !important;
         }
-        [data-testid="stAlert"] svg { fill:#d7e5d7 !important; }
+        [data-testid="stAlert"] *,
+        [data-testid="stNotification"] *,
+        [data-testid="stExpander"] *,
+        [data-testid="stDataFrame"] *,
+        [data-testid="stTable"] * { color:#f2f4ed !important; }
+        [data-testid="stAlert"] svg { fill:#dce9d8 !important; }
         .result-value, div[data-testid="stMetricValue"],
-        div[data-testid="stMetricValue"] * { color:#d5e4d5 !important; }
-        div[data-testid="stMetricLabel"], div[data-testid="stMetricLabel"] * {
-            color:#c5cec3 !important;
-        }
+        div[data-testid="stMetricValue"] * { color:#e2ecd9 !important; }
 
-        /* Inputs, number steppers, dropdowns, radio buttons and checkboxes */
-        input, textarea, [data-baseweb="input"] input,
-        [data-baseweb="textarea"] textarea, [data-baseweb="select"] *,
-        [data-testid="stNumberInput"] button {
-            background:#202c25 !important;
-            color:#f3f5ef !important;
-            -webkit-text-fill-color:#f3f5ef !important;
-            border-color:#526457 !important;
+        /* Text boxes, number inputs, steppers, dropdowns and menus */
+        input, textarea,
+        [data-baseweb="input"], [data-baseweb="input"] input,
+        [data-baseweb="textarea"], [data-baseweb="textarea"] textarea,
+        [data-testid="stNumberInput"] input,
+        [data-testid="stTextInput"] input {
+            background:#17241c !important;
+            color:#ffffff !important;
+            -webkit-text-fill-color:#ffffff !important;
+            border-color:#607565 !important;
+            caret-color:#e5c18d !important;
         }
-        [data-baseweb="select"] > div, [data-baseweb="popover"] > div,
+        [data-testid="stNumberInput"] button,
+        [data-testid="stNumberInput"] button *,
+        [data-baseweb="select"] > div,
+        [data-baseweb="select"] input,
+        [data-baseweb="select"] span,
+        [data-baseweb="popover"] > div,
         [role="listbox"], [role="option"] {
-            background:#202c25 !important;
-            color:#f3f5ef !important;
+            background:#17241c !important;
+            color:#ffffff !important;
+            -webkit-text-fill-color:#ffffff !important;
+            border-color:#607565 !important;
         }
         [role="option"]:hover, [aria-selected="true"] {
-            background:#34483b !important;
+            background:#34513d !important;
             color:#ffffff !important;
         }
-        [data-testid="stRadio"] label, [data-testid="stCheckbox"] label,
-        [data-testid="stSelectbox"] label, [data-testid="stNumberInput"] label {
-            color:#edf0e9 !important;
+        [data-testid="stNumberInput"] button:hover,
+        [data-testid="stNumberInput"] button:focus {
+            background:#34513d !important;
+            color:#ffffff !important;
         }
+        [data-testid="stSelectbox"] label,
+        [data-testid="stNumberInput"] label,
+        [data-testid="stTextInput"] label,
+        [data-testid="stRadio"] label,
+        [data-testid="stCheckbox"] label { color:#f2f4ed !important; }
 
-        /* Buttons and navigation controls */
+        /* Buttons, tabs, navigation, focus states and dividers */
         .stButton > button, .stFormSubmitButton > button,
         [data-testid="stDownloadButton"] button {
-            background:#b58a5a !important;
-            color:#101713 !important;
-            border:1px solid #b58a5a !important;
+            background:#c39a68 !important;
+            color:#142017 !important;
+            border:1px solid #c39a68 !important;
         }
         .stButton > button *, .stFormSubmitButton > button *,
         [data-testid="stDownloadButton"] button * {
-            color:#101713 !important;
-            -webkit-text-fill-color:#101713 !important;
+            color:#142017 !important;
+            -webkit-text-fill-color:#142017 !important;
         }
-        [data-testid="stTabs"] button { color:#edf0e9 !important; }
-        [data-testid="stExpander"] summary { color:#edf0e9 !important; }
-        [data-testid="stRadio"] label { color:#edf0e9 !important; }
-        hr { border-color:#34483b !important; }
+        .stButton > button:hover, .stFormSubmitButton > button:hover {
+            background:#dfbd8e !important;
+            border-color:#dfbd8e !important;
+        }
+        [data-testid="stTabs"] button,
+        [data-testid="stExpander"] summary { color:#f2f4ed !important; }
+        [data-testid="stRadio"] label { color:#f2f4ed !important; }
+        button:focus-visible, input:focus, textarea:focus {
+            outline:2px solid #d5ad78 !important;
+            outline-offset:2px !important;
+        }
+        hr { border-color:#34483a !important; }
         </style>
         """,
         unsafe_allow_html=True
