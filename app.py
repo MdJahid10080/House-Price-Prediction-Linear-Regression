@@ -186,7 +186,7 @@ if page == "Price estimator":
                 column = c1 if index % 2 == 0 else c2
                 series = pd.to_numeric(data[feature], errors="coerce").dropna()
                 lower = float(series.min())
-                upper = float(series.max())
+                upper = min(float(series.max()), 5000.0) if feature == "Area" else float(series.max())
                 default = float(series.median())
                 is_integer = bool(np.all(np.isclose(series, np.round(series))))
                 label = feature.replace("_", " ")
