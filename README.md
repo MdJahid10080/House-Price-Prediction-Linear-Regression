@@ -4,7 +4,7 @@ An end-to-end machine-learning project that estimates house sale prices from pro
 
 ## Live application
 
-Deploy this repository on **Streamlit Community Cloud** using the steps below.
+🚀 **Try the app:** [House Price Prediction — Streamlit](https://house-price-prediction-linear-regression-xhjnbmyjcgsfh6r2gwdzf.streamlit.app/)
 
 ## Project highlights
 
