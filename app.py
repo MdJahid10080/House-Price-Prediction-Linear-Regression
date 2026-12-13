@@ -9,7 +9,7 @@ from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 # Page setup and visual theme
 # ------------------------------------------------------------
 st.set_page_config(
-    page_title="EstateIQ | House Price Estimator",
+    page_title="HOMESCAPE | House Price Intelligence",
     page_icon="⌂",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -18,53 +18,42 @@ st.set_page_config(
 st.markdown(
     """
     <style>
-    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap');
-
-    :root {
-        --ink: #17251f;
-        --muted: #68776f;
-        --forest: #153d32;
-        --leaf: #b8e0c7;
-        --cream: #f5f4ee;
-        --line: #e3e8e1;
-    }
-    html, body, [class*="css"] { font-family: 'DM Sans', sans-serif; }
-    .stApp { background: radial-gradient(circle at 85% 4%, #e4efe6 0, transparent 26%), var(--cream); color: var(--ink); }
-    [data-testid="stHeader"] { background: rgba(245,244,238,.88); }
-    [data-testid="stSidebar"] { background: #142f28; }
-    [data-testid="stSidebar"] * { color: #f2f5ef !important; }
-    .hero {
-        background: linear-gradient(115deg, #153d32 0%, #245746 62%, #47785d 100%);
-        color: #f8f8f1; padding: 2.2rem 2.4rem; border-radius: 24px;
-        box-shadow: 0 18px 45px rgba(21,61,50,.16); margin: .5rem 0 1.5rem;
-        position: relative; overflow: hidden;
-    }
-    .hero:after {
-        content: "⌂"; position: absolute; right: 3rem; top: -.8rem;
-        font-size: 9rem; line-height: 1; color: rgba(255,255,255,.09);
-        font-family: 'Manrope', sans-serif;
-    }
-    .eyebrow { text-transform: uppercase; letter-spacing: .18em; font-size: .72rem; font-weight: 700; color: #c5e4ce; }
-    .hero h1 { font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 4vw, 3.25rem); line-height: 1.08; margin: .45rem 0 .65rem; color: #fff; }
-    .hero p { color: #e0eee4; max-width: 680px; margin: 0; font-size: 1rem; }
-    .section-kicker { color: #648071; text-transform: uppercase; letter-spacing: .14em; font-size: .72rem; font-weight: 700; }
-    .result-card {
-        background: #fff; border: 1px solid var(--line); border-radius: 20px;
-        padding: 1.5rem 1.7rem; box-shadow: 0 12px 32px rgba(27,48,38,.07);
-    }
-    .result-label { color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .12em; font-weight: 700; }
-    .result-value { color: var(--forest); font-family: 'Manrope', sans-serif; font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; margin: .35rem 0; }
-    div[data-testid="stMetric"] {
-        background: rgba(255,255,255,.78); border: 1px solid var(--line);
-        padding: 1rem 1.1rem; border-radius: 16px;
-    }
-    .stButton > button, .stFormSubmitButton > button {
-        background: #153d32; color: white; border: 0; border-radius: 12px;
-        padding: .68rem 1.2rem; font-weight: 700; min-height: 2.8rem;
-    }
-    .stButton > button:hover, .stFormSubmitButton > button:hover { background: #245746; color: white; border: 0; }
-    [data-testid="stForm"] { background: rgba(255,255,255,.72); border: 1px solid var(--line); padding: 1.2rem; border-radius: 18px; }
-    .small-note { color: var(--muted); font-size: .83rem; }
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+    :root { --ink:#182b27; --muted:#718079; --forest:#173d34; --forest-2:#245648; --sage:#dce8dd; --brass:#c18b55; --cream:#f6f4ed; --line:#e4e7df; }
+    html, body, [class*='css'] { font-family:'DM Sans',sans-serif; color:var(--ink); }
+    .stApp { background:radial-gradient(ellipse at 92% 0%,rgba(196,213,194,.42),transparent 28%),linear-gradient(180deg,#f8f7f1 0%,#f1f2eb 100%); }
+    [data-testid='stHeader'] { background:rgba(248,247,241,.82); }
+    [data-testid='stToolbar'] { right:1rem; }
+    [data-testid='stSidebar'] { background:linear-gradient(165deg,#102b26 0%,#173d34 58%,#214d40 100%); border-right:1px solid rgba(255,255,255,.08); }
+    [data-testid='stSidebar'] * { color:#f4f3e9 !important; }
+    [data-testid='stSidebar'] [data-testid='stRadio'] label { padding:.42rem .55rem; border-radius:9px; }
+    [data-testid='stSidebar'] [data-testid='stRadio'] label:hover { background:rgba(255,255,255,.08); }
+    .hero { background:linear-gradient(112deg,#102b26 0%,#1a4338 56%,#315e4b 100%); color:#f8f6ee; padding:2.65rem 2.8rem; border:1px solid rgba(255,255,255,.08); border-radius:26px; box-shadow:0 22px 55px rgba(20,49,40,.16); margin:.45rem 0 2rem; position:relative; overflow:hidden; }
+    .hero:before { content:''; position:absolute; inset:0; opacity:.15; background-image:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px); background-size:42px 42px; mask-image:linear-gradient(110deg,black,transparent 78%); }
+    .hero:after { content:'⌂'; position:absolute; right:5%; top:-2.3rem; font-size:13rem; line-height:1; color:rgba(226,194,151,.13); font-family:'Playfair Display',serif; transform:rotate(-8deg); }
+    .hero > * { position:relative; z-index:1; }
+    .eyebrow,.section-kicker { text-transform:uppercase; letter-spacing:.19em; font-size:.68rem; font-weight:700; }
+    .eyebrow { color:#dfbd91; }
+    .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4.1rem); font-weight:600; letter-spacing:-.035em; line-height:1.02; margin:.65rem 0 .85rem; color:#fffdf6; }
+    .hero p { color:#dce8df; max-width:650px; margin:0; font-size:1.02rem; line-height:1.7; }
+    .section-kicker { color:#9a7048; margin-bottom:.35rem; }
+    h1,h2,h3 { color:var(--ink); letter-spacing:-.025em; }
+    h2,h3 { font-family:'Playfair Display',serif !important; font-weight:600 !important; }
+    .result-card { background:linear-gradient(145deg,#fffefa 0%,#f5f5ed 100%); border:1px solid #e4e5da; border-radius:22px; padding:1.65rem 1.75rem; box-shadow:0 14px 38px rgba(30,49,39,.07); min-height:190px; }
+    .result-label { color:var(--muted); font-size:.72rem; text-transform:uppercase; letter-spacing:.16em; font-weight:700; }
+    .result-value { color:var(--forest); font-family:'Playfair Display',serif; font-size:clamp(2.2rem,4vw,3.35rem); font-weight:700; margin:.55rem 0; letter-spacing:-.04em; }
+    div[data-testid='stMetric'] { background:rgba(255,255,250,.82); border:1px solid var(--line); padding:1.05rem 1.15rem; border-radius:17px; box-shadow:0 5px 18px rgba(30,49,39,.035); }
+    div[data-testid='stMetricLabel'] { color:#718079; }
+    div[data-testid='stMetricValue'] { color:#173d34; font-family:'Playfair Display',serif; }
+    .stButton > button,.stFormSubmitButton > button { background:#173d34; color:#fffdf6; border:1px solid #173d34; border-radius:11px; padding:.72rem 1.25rem; font-weight:700; min-height:2.85rem; transition:all .18s ease; box-shadow:0 5px 13px rgba(23,61,52,.12); }
+    .stButton > button:hover,.stFormSubmitButton > button:hover { background:#c18b55; border-color:#c18b55; color:#172c26; transform:translateY(-1px); }
+    [data-testid='stForm'] { background:rgba(255,255,250,.76); border:1px solid #e4e7df; padding:1.35rem; border-radius:20px; box-shadow:0 10px 30px rgba(30,49,39,.045); }
+    [data-testid='stTextInput'] input,[data-testid='stNumberInput'] input,[data-testid='stSelectbox'] div[data-baseweb='select'] { border-radius:10px; }
+    [data-testid='stExpander'] { background:rgba(255,255,250,.65); border:1px solid var(--line); border-radius:13px; }
+    [data-testid='stAlert'] { border-radius:13px; }
+    hr { border-color:#e1e5dc; }
+    .small-note { color:var(--muted); font-size:.83rem; line-height:1.55; }
+    footer { visibility:hidden; }
     </style>
     """,
     unsafe_allow_html=True
@@ -164,8 +153,8 @@ st.markdown(
 )
 
 with st.sidebar:
-    st.markdown("## ESTATEIQ")
-    st.caption("HOUSE PRICE INTELLIGENCE")
+    st.markdown("## HOMESCAPE")
+    st.caption("PROPERTY INTELLIGENCE")
     page = st.radio("Navigate", ["Price estimator", "Model insights", "Project notes"])
     st.divider()
     st.caption("Model: Linear Regression")
