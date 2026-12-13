@@ -27,6 +27,38 @@ st.markdown(
     [data-testid='stSidebar'] * { color:#27332d !important; }
     [data-testid='stSidebar'] [data-testid='stRadio'] label { padding:.55rem .7rem; border-radius:10px; font-size:.92rem; }
     [data-testid='stSidebar'] [data-testid='stRadio'] label:hover { background:#edf1e9; }
+    /* Simple text navigation: remove the redundant radio circles */
+    [data-testid='stSidebar'] [data-testid='stRadio'] [role='radio'] > div:first-child {
+        display:none !important;
+    }
+    [data-testid='stSidebar'] [data-testid='stRadio'] [role='radio'] {
+        gap:0 !important;
+        padding:.62rem .8rem !important;
+        border-radius:10px !important;
+    }
+    [data-testid='stSidebar'] [data-testid='stRadio'] [role='radio'][aria-checked='true'] {
+        background:#e6eee5 !important;
+        font-weight:700 !important;
+    }
+    [data-testid='stSidebar'] [data-testid='stLinkButton'] a {
+        display:flex !important;
+        justify-content:center !important;
+        align-items:center !important;
+        width:100% !important;
+        min-height:2.8rem !important;
+        padding:.65rem .8rem !important;
+        border-radius:10px !important;
+        background:#173d32 !important;
+        border:1px solid #245444 !important;
+        color:#ffffff !important;
+        -webkit-text-fill-color:#ffffff !important;
+        font-weight:700 !important;
+        text-decoration:none !important;
+    }
+    [data-testid='stSidebar'] [data-testid='stLinkButton'] a * {
+        color:#ffffff !important;
+        -webkit-text-fill-color:#ffffff !important;
+    }
     [data-testid='stSidebar'] [data-testid='stRadio'] [aria-checked='true'] { background:#e6eee5; font-weight:700; }
     [data-testid='stSidebar'] [data-testid='stMarkdownContainer'] h2 { font-family:'Playfair Display',serif !important; letter-spacing:.12em; color:#173d32; }
     .brandbar { display:flex; align-items:center; justify-content:center; gap:13px; padding:.25rem 0 1.2rem; border-bottom:1px solid #ecebe4; margin-bottom:1.3rem; }
@@ -189,9 +221,11 @@ with st.sidebar:
     )
     page = navigation[selected_nav]
     st.divider()
-    st.caption("Model: Linear Regression")
-    st.caption("Dataset: 2,500-row housing dataset")
-    st.link_button("View GitHub Repository ↗", "https://github.com/MdJahid10080/House-Price-Prediction-Linear-Regression", use_container_width=True)
+    st.link_button(
+        "View GitHub Repository ↗",
+        "https://github.com/MdJahid10080/House-Price-Prediction-Linear-Regression",
+        use_container_width=True
+    )
 
 if st.session_state.get("homespace_theme") == "Dark":
     st.markdown(
@@ -337,6 +371,29 @@ if st.session_state.get("homespace_theme") == "Dark":
         [data-testid="stTabs"] button,
         [data-testid="stExpander"] summary { color:#f2f4ed !important; }
         [data-testid="stRadio"] label { color:#f2f4ed !important; }
+        /* Dark sidebar navigation and repository link */
+        [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] {
+            background:transparent !important;
+            color:#f2f4ed !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"][aria-checked="true"] {
+            background:#34483a !important;
+            color:#ffffff !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stRadio"] [role="radio"] * {
+            color:#f2f4ed !important;
+            -webkit-text-fill-color:#f2f4ed !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stLinkButton"] a {
+            background:#c39a68 !important;
+            border-color:#c39a68 !important;
+            color:#142017 !important;
+            -webkit-text-fill-color:#142017 !important;
+        }
+        [data-testid="stSidebar"] [data-testid="stLinkButton"] a * {
+            color:#142017 !important;
+            -webkit-text-fill-color:#142017 !important;
+        }
         button:focus-visible, input:focus, textarea:focus {
             outline:2px solid #d5ad78 !important;
             outline-offset:2px !important;
