@@ -202,10 +202,7 @@ with st.sidebar:
         "⌂  Dashboard": "Dashboard",
         "⌂  Residences": "Residences",
         "▦  Projects": "Projects",
-        "▢  Bookings": "Bookings",
-        "♧  Leads": "Leads",
         "◷  Reports": "Reports",
-        "⚙  Settings": "Settings",
     }
     selected_nav = st.radio(
         "Navigate",
@@ -340,42 +337,51 @@ elif page == "Reports":
         st.dataframe(data.head(30), use_container_width=True)
 
 elif page == "Projects":
-    st.markdown('<div class="section-kicker">About this project</div>', unsafe_allow_html=True)
-    st.title("A transparent, data-led estimate")
+    st.markdown('<div class="section-kicker">Project overview</div>', unsafe_allow_html=True)
+    st.title("About House Price Prediction")
     st.write(
-        "This application uses the saved Linear Regression model and the same OneHotEncoder "
-        "that were fitted in the project notebook. Numerical and categorical inputs are "
-        "assembled in the exact feature order expected by the model."
+        "HOMESCAPE is a machine-learning project that estimates a property's sale price "
+        "from its characteristics. It uses a Linear Regression model trained on the "
+        "housing dataset included in this repository."
     )
-    st.subheader("Model workflow")
+
+    st.subheader("About Linear Regression")
+    st.write(
+        "Linear Regression is a supervised machine-learning algorithm used to predict "
+        "a continuous numerical value. It learns the relationship between input features "
+        "and a target value by fitting a linear equation to the training data."
+    )
+    st.latex(r"\hat{y} = \beta_0 + \beta_1x_1 + \beta_2x_2 + \cdots + \beta_nx_n")
+    st.write(
+        "In this project, the target (y) is SalePrice. The input variables (x) describe "
+        "the property, including area, bedrooms, bathrooms, floors, garage, age, location "
+        "score, distance to the city, school rating, crime rate, and furnishing status."
+    )
+
+    st.subheader("How the model works")
     st.markdown(
         """
-        1. Load the housing dataset.
-        2. Clean missing values and duplicate records.
-        3. Explore distributions and feature relationships.
-        4. One-hot encode categorical columns.
-        5. Train Linear Regression on the training split.
-        6. Evaluate with MAE, RMSE, and R².
-        7. Save the model and preprocessing artifacts for reuse.
+        1. **Prepare the data:** load the housing dataset and remove duplicate records and rows with a missing target.
+        2. **Prepare features:** keep numerical features and convert categorical values into numeric columns with One-Hot Encoding.
+        3. **Train the model:** fit Linear Regression using the training portion of the dataset.
+        4. **Evaluate performance:** measure prediction error using MAE and RMSE, and goodness of fit using R².
+        5. **Generate estimates:** apply the same saved encoder and trained model to the property details entered in the app.
         """
     )
-    st.subheader("Input features")
+
+    st.subheader("Understanding the evaluation metrics")
+    st.markdown(
+        """
+        - **MAE (Mean Absolute Error):** the average absolute difference between actual and predicted prices. Lower is better.
+        - **RMSE (Root Mean Squared Error):** gives greater weight to larger prediction errors. Lower is better.
+        - **R² score:** indicates how much of the variation in sale prices is explained by the model. Values closer to 1 generally indicate a better fit.
+        """
+    )
+
+    st.subheader("Features used")
     st.write(", ".join(numeric_features + categorical_features))
-    st.caption("The prediction is limited by the quality, coverage, and patterns in the training data.")
+    st.caption(
+        "The model is an educational prediction tool. Its estimates depend on the dataset "
+        "and should not be treated as formal property valuations or guaranteed sale prices."
+    )
 
-elif page == "Bookings":
-    st.markdown('<div class="section-kicker">Workspace</div>', unsafe_allow_html=True)
-    st.title("Bookings")
-    st.info("Booking management is not part of this house-price prediction project yet.")
-
-elif page == "Leads":
-    st.markdown('<div class="section-kicker">Workspace</div>', unsafe_allow_html=True)
-    st.title("Leads")
-    st.info("Lead management is not part of this house-price prediction project yet.")
-
-elif page == "Settings":
-    st.markdown('<div class="section-kicker">Preferences</div>', unsafe_allow_html=True)
-    st.title("Settings")
-    st.write("Choose the appearance of your HOMESCAPE workspace using the sun and moon controls at the top of the sidebar.")
-    st.write("Model: Linear Regression")
-    st.write("Input range: Area is capped at 5,000.")
