@@ -197,17 +197,56 @@ if st.session_state.get("homespace_theme") == "Dark":
     st.markdown(
         """
         <style>
-        .stApp { background:#151d19; color:#edf0e9; }
-        [data-testid='stHeader'] { background:rgba(21,29,25,.94); }
-        [data-testid='stSidebar'] { background:#101713; border-right:1px solid #2a3930; }
+        /* Dark-mode contrast fixes for all Streamlit content and widgets */
+        .stApp, [data-testid='stAppViewContainer'], [data-testid='stMain'] {
+            background:#151d19 !important; color:#edf0e9 !important;
+        }
+        [data-testid='stHeader'] { background:rgba(21,29,25,.96) !important; }
+        [data-testid='stSidebar'] { background:#101713 !important; border-right:1px solid #2a3930 !important; }
         [data-testid='stSidebar'] * { color:#edf0e9 !important; }
-        h1,h2,h3,.brandname,.hero h1 { color:#e8eee5 !important; }
-        .brandbar { border-color:#304036; }
-        .hero { background:linear-gradient(110deg,#24382e,#1b2922); border-color:#34483b; }
-        .hero p,.small-note,.result-label { color:#c0c9bf; }
-        .result-card,div[data-testid='stMetric'],[data-testid='stForm'],[data-testid='stExpander'] { background:#202c25; border-color:#34483b; color:#edf0e9; }
-        .result-value,div[data-testid='stMetricValue'] { color:#d5e4d5; }
-        [data-testid='stWidgetLabel'] p,[data-testid='stMarkdownContainer'] p { color:inherit; }
+        [data-testid='stMain'] * { color:#edf0e9; }
+        [data-testid='stMarkdownContainer'], [data-testid='stMarkdownContainer'] p,
+        [data-testid='stMarkdownContainer'] li, [data-testid='stMarkdownContainer'] span,
+        [data-testid='stWidgetLabel'], [data-testid='stWidgetLabel'] p,
+        label, .stCaption, [data-testid='stCaptionContainer'] {
+            color:#edf0e9 !important;
+        }
+        h1,h2,h3,h4,h5,h6,.brandname,.hero h1 { color:#e8eee5 !important; }
+        .brandbar { border-color:#304036 !important; }
+        .hero { background:linear-gradient(110deg,#24382e,#1b2922) !important; border-color:#34483b !important; }
+        .hero p,.small-note,.result-label { color:#c0c9bf !important; }
+        .result-card, div[data-testid='stMetric'], [data-testid='stForm'],
+        [data-testid='stExpander'], [data-testid='stDataFrame'],
+        [data-testid='stTable'] {
+            background:#202c25 !important; border-color:#34483b !important; color:#edf0e9 !important;
+        }
+        .result-value, div[data-testid='stMetricValue'] { color:#d5e4d5 !important; }
+        input, textarea, [data-baseweb='input'] input, [data-baseweb='select'] *,
+        [data-baseweb='textarea'] textarea {
+            background:#202c25 !important; color:#f3f5ef !important;
+            -webkit-text-fill-color:#f3f5ef !important; border-color:#526457 !important;
+        }
+        [data-baseweb='select'] > div, [data-baseweb='popover'] > div,
+        [role='listbox'], [role='option'] {
+            background:#202c25 !important; color:#f3f5ef !important;
+        }
+        [data-testid='stRadio'] label, [data-testid='stCheckbox'] label,
+        [data-testid='stSelectbox'] label, [data-testid='stNumberInput'] label {
+            color:#edf0e9 !important;
+        }
+        [data-testid='stDataFrame'] *, [data-testid='stTable'] * {
+            color:#edf0e9 !important;
+        }
+        [data-testid='stAlert'] { color:#edf0e9 !important; }
+        [data-testid='stAlert'] p { color:inherit !important; }
+        [data-testid='stTabs'] button { color:#edf0e9 !important; }
+        [data-testid='stExpander'] summary { color:#edf0e9 !important; }
+        .stButton > button, .stFormSubmitButton > button {
+            background:#b58a5a !important; color:#101713 !important;
+            border-color:#b58a5a !important;
+        }
+        .stButton > button *, .stFormSubmitButton > button * { color:#101713 !important; }
+        hr { border-color:#34483b !important; }
         </style>
         """,
         unsafe_allow_html=True
